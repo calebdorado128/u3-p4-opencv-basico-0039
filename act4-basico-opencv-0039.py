@@ -180,3 +180,4 @@ else:
 cv2.destroyAllWindows()
 
 print("\n¡Todas las operaciones se completaron con éxito!")
+print("Hecho por Caleb Dorado NC = 0039")
