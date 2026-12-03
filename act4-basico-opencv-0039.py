@@ -14,12 +14,12 @@ import os  # Permite trabajar con rutas y archivos.
 print("\n1. LECTURA DE IMÁGENES")
 
 ruta = os.path.dirname(os.path.abspath(__file__))
-ruta_imagen = os.path.join(ruta, "token.jpeg")
+ruta_imagen = os.path.join(ruta, "D.png")
 
-IMG_TOKEN = cv2.imread(ruta_imagen)
+IMG_D = cv2.imread(ruta_imagen)
 
-if IMG_TOKEN is None:
-    print("Error: No se pudo leer token.jpeg. Revisa el nombre y ubicación.")
+if IMG_D is None:
+    print("Error: No se pudo leer D.png. Revisa el nombre y ubicación.")
     exit()
 else:
     print("Imagen cargada exitosamente.")
@@ -27,30 +27,30 @@ else:
 # ==============================================================================
 # 2. PROPIEDADES DE LA IMAGEN
 # ==============================================================================
-print("\n2. PROPIEDADES DE LA IMAGEN")
+print("\n2. PROPIEDADES DE LA IMAGEN 0039")
 
-height, width, channels = IMG_TOKEN.shape
+height, width, channels = IMG_D.shape
 
 print(f"Dimensiones de la imagen: {width}x{height} píxeles")
 print(f"Número de canales de color: {channels}")
-print(f"Tipo de dato de la imagen: {IMG_TOKEN.dtype}")
-print(f"Total de datos/píxeles: {IMG_TOKEN.size}")
+print(f"Tipo de dato de la imagen: {IMG_D.dtype}")
+print(f"Total de datos/píxeles: {IMG_D.size}")
 
 # ==============================================================================
 # 3. VISUALIZACIÓN DE LA IMAGEN ORIGINAL
 # ==============================================================================
-print("\n3. MOSTRANDO IMAGEN ORIGINAL")
+print("\n3. MOSTRANDO IMAGEN ORIGINAL 0039")
 print("Presiona cualquier tecla sobre la ventana para continuar...")
 
-cv2.imshow("TOKEN Original 0039", IMG_TOKEN)
+cv2.imshow("D Original 0039", IMG_D)
 cv2.waitKey(0)
 
 # ==============================================================================
 # 4. ACCESO Y MODIFICACIÓN DE PÍXELES INDIVIDUALES
 # ==============================================================================
-print("\n4. ACCEDIENDO Y MODIFICANDO PÍXELES")
+print("\n4. ACCEDIENDO Y MODIFICANDO PÍXELES 0039")
 
-pixel_img = IMG_TOKEN.copy()
+pixel_img = IMG_D.copy()
 
 y, x = 100, 150
 
@@ -68,9 +68,9 @@ cv2.waitKey(0)
 # ==============================================================================
 # 5. REGIÓN DE INTERÉS (ROI - REGION OF INTEREST)
 # ==============================================================================
-print("\n5. REGIÓN DE INTERÉS (ROI)")
+print("\n5. REGIÓN DE INTERÉS (ROI) 0039")
 
-roi_img = IMG_TOKEN.copy()
+roi_img = IMG_D.copy()
 
 roi = roi_img[50:200, 100:300]
 
@@ -85,9 +85,9 @@ cv2.waitKey(0)
 # ==============================================================================
 # 6. SEPARACIÓN Y FUSIÓN DE CANALES DE COLOR (BGR)
 # ==============================================================================
-print("\n6. SEPARANDO Y FUSIONANDO CANALES")
+print("\n6. SEPARANDO Y FUSIONANDO CANALES 0039")
 
-b, g, r = cv2.split(IMG_TOKEN)
+b, g, r = cv2.split(IMG_D)
 
 cv2.imshow("Canal Azul 0039", b)
 cv2.imshow("Canal Verde 0039", g)
@@ -108,16 +108,16 @@ cv2.waitKey(0)
 # ==============================================================================
 # 7. REDIMENSIONAMIENTO DE IMÁGENES (RESIZING)
 # ==============================================================================
-print("\n7. REDIMENSIONANDO IMÁGENES")
+print("\n7. REDIMENSIONANDO IMÁGENES 0039")
 
-resized_img = cv2.resize(IMG_TOKEN, (400, 300))
+resized_img = cv2.resize(IMG_D, (400, 300))
 
 cv2.imshow("Redimensionada 400x300 0039", resized_img)
 cv2.waitKey(0)
 
-half_size = cv2.resize(IMG_TOKEN, None, fx=0.5, fy=0.5)
+half_size = cv2.resize(IMG_D, None, fx=0.5, fy=0.5)
 
-double_size = cv2.resize(IMG_TOKEN, None, fx=1.5, fy=1.5)
+double_size = cv2.resize(IMG_D, None, fx=1.5, fy=1.5)
 
 cv2.imshow("Mitad de tamano 0039", half_size)
 cv2.waitKey(0)
@@ -128,16 +128,16 @@ cv2.waitKey(0)
 # ==============================================================================
 # 8. ROTACIÓN DE IMÁGENES
 # ==============================================================================
-print("\n8. ROTANDO IMÁGENES")
+print("\n8. ROTANDO IMÁGENES 0039")
 
-height, width = IMG_TOKEN.shape[:2]
+height, width = IMG_D.shape[:2]
 
 rotation_matrix = cv2.getRotationMatrix2D(
     (width / 2, height / 2), 45, 1
 )
 
 rotated_img = cv2.warpAffine(
-    IMG_TOKEN, rotation_matrix, (width, height)
+    IMG_D, rotation_matrix, (width, height)
 )
 
 cv2.imshow("Imagen Rotada 45 grados 0039", rotated_img)
@@ -146,19 +146,19 @@ cv2.waitKey(0)
 # ==============================================================================
 # 9. VOLTEO / ESPEJO DE IMÁGENES (FLIPPING)
 # ==============================================================================
-print("\n9. VOLTEANDO IMÁGENES")
+print("\n9. VOLTEANDO IMÁGENES 0039")
 
-horizontal_flip = cv2.flip(IMG_TOKEN, 1)
+horizontal_flip = cv2.flip(IMG_D, 1)
 
 cv2.imshow("Volteo Horizontal 0039", horizontal_flip)
 cv2.waitKey(0)
 
-vertical_flip = cv2.flip(IMG_TOKEN, 0)
+vertical_flip = cv2.flip(IMG_D, 0)
 
 cv2.imshow("Volteo Vertical 0039", vertical_flip)
 cv2.waitKey(0)
 
-both_flip = cv2.flip(IMG_TOKEN, -1)
+both_flip = cv2.flip(IMG_D, -1)
 
 cv2.imshow("Volteo en Ambos Ejes 0039", both_flip)
 cv2.waitKey(0)
@@ -166,7 +166,7 @@ cv2.waitKey(0)
 # ==============================================================================
 # 10. GUARDADO DE RESULTADOS Y LIMPIEZA
 # ==============================================================================
-print("\n10. GUARDANDO IMAGEN RESULTANTE")
+print("\n10. GUARDANDO IMAGEN RESULTANTE 0039")
 
 ruta_guardado = os.path.join(ruta, "rotated_image_0039.jpg")
 
